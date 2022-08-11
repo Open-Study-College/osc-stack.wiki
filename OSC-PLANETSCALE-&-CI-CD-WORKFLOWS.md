@@ -8,7 +8,7 @@ There are 4 workflows related to app deployment
 
 ## db-pr-branches.yml
 
-this is in charge of creating a new db branch and pr-app when a pr is opened, it creates a db branch to show you the changes, this branch is deleted when the app is deleted, it runs when the branch is prefixed with db/**. runs on [opened, reopened, synchronize, edited]
+this is in charge of creating a new db branch and pr-app when a pr is opened, it creates a db branch to show you the changes, this branch is deleted when the app is deleted, it runs when the branch is prefixed with db/**. runs on [opened, reopened, synchronize, edited].
 
 ## pr-branches.yml
 
@@ -17,7 +17,9 @@ this is in charge of creating a new pr-app when a pr is opened, it runs if a bra
 ## deploy.yml
 
 this runs on pull request [opened, reopened, synchronize, edited, closed, it is in charge of all the tests (vitest, cypress, eslint, etc)
-it also builds staging/release/main if the head_ref and base_ref are correct (you can view them in the 'Get PR details' step)
+it also builds staging/release/main if the head_ref and base_ref are correct (you can view them in the 'Get PR details' step). 
+
+* Please note, release, main and staging are only deployed if the pr is merged
 
 ## destroy-apps.yml
 
