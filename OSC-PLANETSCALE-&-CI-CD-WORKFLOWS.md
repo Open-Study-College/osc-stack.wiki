@@ -14,7 +14,7 @@ this is in charge of creating a new db branch and pr-app when a pr is opened so 
 
 ## pr-branches.yml
 
-this is in charge of creating a new pr-app when a pr is opened, it runs if a branch is not prefixed with db/**, the pr branch app is connected to the staging db. runs on [opened, reopened, synchronize, edited]
+this is in charge of creating a new pr-app when a pr is opened, it runs if a branch is not prefixed with db/**, the pr branch app is connected to the staging db. runs on [opened, reopened, synchronize, edited]. it runs if the base_ref (target of the pr) is not main/release
 
 ## deploy.yml
 
