@@ -22,7 +22,7 @@ this runs on pull request [opened, reopened, synchronize, edited, closed, it is 
 it also builds staging/release/main if the head_ref (base branch of the pr) and base_ref are correct (you can view them in the 'Get PR details' step). 
 
 * Please note, release, main and staging are only deployed if the pr is merged
-* Please note, it will create a db branch, deployment request then merge the deployment request, and delete the new branch (always need one branch free for this process to run)
+* Please note, When you deploy to main, it will create a db branch, deployment request then merge the deployment request, and delete the new branch (always need one branch free for this process to run)
 
 ## destroy-apps.yml
 
