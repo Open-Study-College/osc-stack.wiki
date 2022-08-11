@@ -36,7 +36,7 @@ this is in charge of destroying the app, it will not destroy any apps if if the 
 # QUIRKS
 
 - cypress tests what you want it to test, populate the data beforehand, using dump and restore dump
-- pr is its own database branch, populate it with data from staging or main using restore and dump (look at pscale docs)
+- pr is its own database branch connected to all pr apps that are not prefixed with db, populate it with data from staging or main using restore and dump (look at pscale docs)
 
 # COMMON ERRORS
 
