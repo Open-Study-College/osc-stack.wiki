@@ -18,8 +18,8 @@ this is in charge of creating a new pr-app when a pr is opened, it runs if a bra
 
 ## deploy.yml
 
-this runs on pull request [opened, reopened, synchronize, edited, closed, it is in charge of all the tests (vitest, cypress, eslint, etc)
-it also builds staging/release/main if the head_ref (base branch of the pr) and base_ref are correct (you can view them in the 'Get PR details' step). 
+this runs on pull request [opened, reopened, synchronize, edited, closed], it is in charge of all the tests (vitest, cypress, eslint, etc)
+it also builds staging/release/main if the head_ref (base branch of the pr) and base_ref are correct (you can view them in the 'Get PR details' step and you can view the conditions in the code). 
 
 * Please note, release, main and staging are only deployed if the pr is merged
 * Please note, When you deploy to main(pr closed) it will create a db branch, deployment request then merge the deployment request (always need one branch free for this process to run)
