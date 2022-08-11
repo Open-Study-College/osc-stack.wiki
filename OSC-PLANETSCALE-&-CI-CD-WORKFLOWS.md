@@ -34,6 +34,7 @@ this is in charge of destroying the app, it will not destroy any apps if if the 
 3) merge staging into release
 4) merge release into main
 5) approve deploy request on pscale
+6) delete branch via pscale
 
 # QUIRKS
 
