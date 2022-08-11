@@ -29,11 +29,11 @@ it also builds staging/release/main if the head_ref (base branch of the pr) and 
 this is in charge of destroying the app, it will not destroy any apps if if the db-pr branches step has not run to completion
 
 # USING IT
-
-1) merge feature branch into staging
-2) merge staging into release
-3) merge release into main
-4) approve deploy request on pscale
+1) open pr 
+2) merge feature branch into staging
+3) merge staging into release
+4) merge release into main
+5) approve deploy request on pscale
 
 # QUIRKS
 
