@@ -4,7 +4,7 @@
 
 # GETTING STARTED
 
-There are 4 workflows
+There are 4 workflows related to app deployment
 
 ## db-pr-branches.yml
 
