@@ -45,5 +45,5 @@ this is in charge of destroying the app, it will not destroy any apps if if the 
 
 - used up all development branches --> delete a branch and run again
 
-# Connection strings
+# CONNECTION STRINGS
  - can be found in the Dockerfiles inside the Dockerfile folder, deploy.yml (cypress) and .env. if you change them (shouldn't need to except for local, do not forget the ssl cert!)
