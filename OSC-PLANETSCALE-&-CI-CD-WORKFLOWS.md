@@ -1,4 +1,6 @@
 # REQUIREMENTS
+ - DB_NAME, ORG_NAME (matching pscale details)
+ - PLANETSCALE_SERVICE_TOKEN, PLANETSCALE_SERVICE_TOKEN_ID (get this from pscale)
 
 # GETTING STARTED
 
@@ -6,18 +8,33 @@ There are 4 workflows
 
 ## db-pr-branches.yml
 
-this is in charge of creating a new db branch and pr-app when a pr is opened, it creates a db branch to show you the changes, this branch is deleted when the app is deleted, it runs when the branch is prefixed 
+this is in charge of creating a new db branch and pr-app when a pr is opened, it creates a db branch to show you the changes, this branch is deleted when the app is deleted, it runs when the branch is prefixed with db/**. runs on [opened, reopened, synchronize, edited]
 
 ## pr-branches.yml
 
-this is in charge of creating a new pr-app when a pr is opened
+this is in charge of creating a new pr-app when a pr is opened, it runs if a branch is not prefixed with db/**, the pr branch app is connected to the staging db. runs on [opened, reopened, synchronize, edited]
 
 ## deploy.yml
 
+this runs on pull request [opened, reopened, synchronize, edited, closed, it is in charge of all the tests (vitest, cypress, eslint, etc)
+it also builds staging/release/main if the head_ref and base_ref are correct (you can view them in the 'Get PR details' step)
+
 ## destroy-apps.yml
+
+this is in charge of destroying the app, it will not destroy any apps if if the db-pr branches step has not run to completion
 
 # USING IT
 
+1) merge feature branch into staging
+2) merge staging into release
+3) merge release into main
+4) approve deploy request on pscale
+
 # QUIRKS
 
+- cypress tests what you want it to test, populate the data beforehand, using dump and restore dump
+- pr is its own database branch, populate it with data from staging or main using restore and dump (look at pscale docs)
+
 # COMMON ERRORS
+
+- used up all development branches --> delete a branch and run again
