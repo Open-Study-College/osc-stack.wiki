@@ -2,6 +2,8 @@
  - DB_NAME, ORG_NAME (matching pscale details)
  - PLANETSCALE_SERVICE_TOKEN, PLANETSCALE_SERVICE_TOKEN_ID (get this from pscale)
 
+these are github secrets
+
 # GETTING STARTED
 
 There are 4 workflows related to app deployment
