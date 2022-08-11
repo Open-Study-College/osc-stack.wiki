@@ -22,7 +22,7 @@ this runs on pull request [opened, reopened, synchronize, edited, closed, it is 
 it also builds staging/release/main if the head_ref (base branch of the pr) and base_ref are correct (you can view them in the 'Get PR details' step). 
 
 * Please note, release, main and staging are only deployed if the pr is merged
-* Please note, When you deploy to main(pr closed) it will create a db branch, deployment request then merge the deployment request, and delete the new branch (always need one branch free for this process to run)
+* Please note, When you deploy to main(pr closed) it will create a db branch, deployment request then merge the deployment request (always need one branch free for this process to run)
 
 ## destroy-apps.yml
 
@@ -41,6 +41,7 @@ this is in charge of destroying the app, it will not destroy any apps if if the 
 - cypress tests what you want it to test, populate the data beforehand, using dump and restore dump
 - pr is its own database branch connected to all pr apps that are not prefixed with db, populate it with data from staging or main using restore and dump (look at pscale docs)
 - if you edit the pscale bash scripts or make new ones, you must chmod the files and push to github
+- delete your branches in pscale! dont get lazy 
 
 # COMMON ERRORS
 
