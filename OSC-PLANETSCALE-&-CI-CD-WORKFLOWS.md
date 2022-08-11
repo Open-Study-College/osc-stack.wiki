@@ -41,3 +41,6 @@ this is in charge of destroying the app, it will not destroy any apps if if the 
 # COMMON ERRORS
 
 - used up all development branches --> delete a branch and run again
+
+# Connection strings
+ - can be found in the dockerfiles inside the Dockerfile folder, deploy.yml (cypress) and .env
