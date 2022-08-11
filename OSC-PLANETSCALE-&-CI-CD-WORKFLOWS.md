@@ -10,7 +10,7 @@ There are 4 workflows related to app deployment
 
 ## db-pr-branches.yml
 
-this is in charge of creating a new db branch and pr-app when a pr is opened, it creates a db branch and app to show you the changes, this branch is deleted when the app is deleted, it runs when the branch is prefixed with db/**. runs on [opened, reopened, synchronize, edited]. it runs i the base_ref (target of the pr) is not main/release
+this is in charge of creating a new db branch and pr-app when a pr is opened so you can view the changes in isolation, this branch is deleted when the app is deleted (pr closed), it runs when the branch is prefixed with db/**. runs on [opened, reopened, synchronize, edited]. it runs if the base_ref (target of the pr) is not main/release
 
 ## pr-branches.yml
 
@@ -46,4 +46,4 @@ this is in charge of destroying the app, it will not destroy any apps if if the 
 - used up all development branches --> delete a branch and run again
 
 # Connection strings
- - can be found in the dockerfiles inside the Dockerfile folder, deploy.yml (cypress) and .env. if you change them (shouldnt need to except for local, do not forget the ssl cert!)
+ - can be found in the Dockerfiles inside the Dockerfile folder, deploy.yml (cypress) and .env. if you change them (shouldn't need to except for local, do not forget the ssl cert!)
