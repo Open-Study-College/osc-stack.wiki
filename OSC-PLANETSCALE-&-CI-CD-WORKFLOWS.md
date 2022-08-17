@@ -10,7 +10,7 @@ There are 4 workflows related to app deployment
 
 ## db-pr-branches.yml
 
-this is in charge of creating a new db branch and pr-app when a pr is opened so you can view the changes in isolation, this branch is deleted when the app is deleted (pr closed), it runs when the branch is prefixed with db/**. runs on [opened, reopened, synchronize, edited]. it runs if the base_ref (target of the pr) is not main/release
+this is in charge of creating a new db branch and pr-app when a pr is opened so you can view the changes in isolation, this branch is deleted when the app is deleted (pr closed), it runs when the branch is prefixed with db/**. runs on [opened, reopened, synchronize, edited]. it's basically a preview of the feature, dont forget to delete your branches.
 
 ## pr-branches.yml
 
@@ -22,7 +22,8 @@ this runs on pull request [opened, reopened, synchronize, edited, closed], it is
 it also builds staging/release/main if the head_ref (base branch of the pr) and base_ref are correct (you can view them in the 'Get PR details' step and you can view the conditions in the code). 
 
 * Please note, release, main and staging are only deployed if the pr is merged
-* Please note, When you deploy to main(pr closed) it will push to production then create a deployment request and merge it into main
+* Please note, When you deploy to release(pr closed) it will push the schema change to release then create a deployment request and merge it into main-shadow.
+* Please note, When you deploy to production (pr closed) it will push the schema change to production then create a deployment request and merge it into main
 
 ## destroy-apps.yml
 
@@ -45,11 +46,11 @@ this is in charge of destroying the app, it will not destroy any apps if if the 
 - if you edit the pscale bash scripts or make new ones, you must chmod the files and push to github
 - delete your branches in pscale! dont get lazy 
 - delete your branches in fly.io...
-- delete old passwords on pscale, there is nothing automatic to do it...
+- delete old passwords on pscale...
 
 # COMMON ERRORS
 
 - used up all development branches --> delete a branch and run again
 
 # CONNECTION STRINGS
- - can be found in the Dockerfiles inside the Dockerfile folder, deploy.yml (cypress) and .env. if you change them (shouldn't need to except for local, do not forget the ssl cert!)
+ - can be found in the Github secrets,  and .env, the rest are automatically cycled during creation and deletion. if you change them (shouldn't need to except for local, do not forget the ssl cert!)
