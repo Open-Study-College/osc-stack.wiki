@@ -33,7 +33,7 @@ this is in charge of destroying the app, it will not destroy any apps if if the 
 1) open pr 
 2) merge pr into staging
 3) merge staging into release
-4) merge release into main
+4) merge release into production
 5) approve/delete deploy request on pscale
 6) delete db branch via pscale
 
